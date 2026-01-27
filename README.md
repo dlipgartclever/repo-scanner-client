@@ -25,7 +25,7 @@ A production-ready React application for exploring GitHub repositories using Gra
 
 ## Prerequisites
 
-- Node.js 18+ 
+- Node.js 18+
 - npm or yarn
 - A running GraphQL server with the required schema
 

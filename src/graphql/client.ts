@@ -30,7 +30,7 @@ const errorLink = onError(({ graphQLErrors, networkError, operation }) => {
 
 const loggingLink = new ApolloLink((operation, forward) => {
   const startTime = Date.now();
-  
+
   logger.info('GraphQL Request', {
     operation: operation.operationName,
     variables: operation.variables,
@@ -38,7 +38,7 @@ const loggingLink = new ApolloLink((operation, forward) => {
 
   return forward(operation).map((response) => {
     const duration = Date.now() - startTime;
-    
+
     logger.info('GraphQL Response', {
       operation: operation.operationName,
       duration: `${duration}ms`,
