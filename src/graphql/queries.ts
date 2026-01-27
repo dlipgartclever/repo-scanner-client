@@ -11,8 +11,8 @@ export const GET_REPOSITORIES = gql`
 `;
 
 export const GET_REPOSITORY_DETAILS = gql`
-  query GetRepositoryDetails($token: String!, $repoName: String!) {
-    repositoryDetails(token: $token, repoName: $repoName) {
+  query GetRepositoryDetails($token: String!, $owner: String!, $repoName: String!) {
+    repositoryDetails(token: $token, owner: $owner, repoName: $repoName) {
       name
       size
       owner

@@ -2,10 +2,10 @@ import type { CodegenConfig } from '@graphql-codegen/cli';
 
 const config: CodegenConfig = {
   overwrite: true,
-  schema: process.env['VITE_NODE_API_URL'],
-  documents: 'src/**/*.tsx',
+  schema: process.env['VITE_GRAPHQL_ENDPOINT'],
+  documents: 'src/**/*.{ts,tsx,gql}',
   generates: {
-    'src/gql/': {
+    './src/graphql/__generated__/': {
       preset: 'client',
       plugins: [],
     },
