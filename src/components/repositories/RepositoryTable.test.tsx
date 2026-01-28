@@ -54,14 +54,14 @@ describe('RepositoryTable', () => {
       fireEvent.click(firstRow);
     }
 
-    expect(mockNavigate).toHaveBeenCalledWith('/repositories/GreenridgeApp1');
+    expect(mockNavigate).toHaveBeenCalledWith('/repositories/GreenridgeApp1/testuser');
   });
 
   it('formats file sizes correctly', () => {
     renderWithProviders(<RepositoryTable repositories={mockRepositories} />);
 
-    expect(screen.getByText('1 MB')).toBeInTheDocument();
-    expect(screen.getByText('2 MB')).toBeInTheDocument();
+    expect(screen.getByText('1.00 MB')).toBeInTheDocument();
+    expect(screen.getByText('2.00 MB')).toBeInTheDocument();
     expect(screen.getByText('512 KB')).toBeInTheDocument();
   });
 });

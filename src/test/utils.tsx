@@ -17,7 +17,7 @@ interface CustomRenderOptions extends Omit<RenderOptions, 'wrapper'> {
 
 const createWrapper = (mocks: MockedResponse[] = []) => {
   const Wrapper: React.FC<WrapperProps> = ({ children }) => (
-    <MockedProvider mocks={mocks} addTypename={false}>
+    <MockedProvider mocks={mocks}>
       <ThemeProvider theme={darkTheme}>
         <BrowserRouter>
           <TokenProvider>{children}</TokenProvider>
