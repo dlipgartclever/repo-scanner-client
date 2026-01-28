@@ -5,6 +5,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { MockedProvider, MockedResponse } from '@apollo/client/testing';
 import { darkTheme } from '../theme/darkTheme';
 import { TokenProvider } from '../context/TokenContext';
+import { InMemoryCache } from '@apollo/client';
 
 interface WrapperProps {
   children: React.ReactNode;
@@ -15,11 +16,13 @@ interface CustomRenderOptions extends Omit<RenderOptions, 'wrapper'> {
   initialRoute?: string;
 }
 
+const cache = new InMemoryCache({});
+
 const createWrapper = (mocks: MockedResponse[] = []) => {
   const Wrapper: React.FC<WrapperProps> = ({ children }) => (
-    <MockedProvider mocks={mocks}>
+    <MockedProvider mocks={mocks} cache={cache}>
       <ThemeProvider theme={darkTheme}>
-        <BrowserRouter>
+        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <TokenProvider>{children}</TokenProvider>
         </BrowserRouter>
       </ThemeProvider>
