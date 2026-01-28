@@ -9,7 +9,7 @@ interface UseRepositoryDetailsResult {
   refetch: () => void;
 }
 
-export const useRepositoryDetails = (repoName: string, owner: string): UseRepositoryDetailsResult => {
+export const useRepositoryDetails = (repoName?: string, owner?: string): UseRepositoryDetailsResult => {
   const { token } = useToken();
 
   const { data, loading, error, refetch } = useQuery(GetRepositoryDetailsDocument, {
