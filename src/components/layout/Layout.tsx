@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box } from '@mui/material';
 import { Outlet } from 'react-router-dom';
+import { Header } from './Header';
 
 export const Layout: React.FC = () => {
   return (
@@ -12,6 +13,7 @@ export const Layout: React.FC = () => {
         backgroundColor: 'background.default',
       }}
     >
+      <Header />
       <Box component="main" sx={{ flexGrow: 1 }}>
         <Outlet />
       </Box>

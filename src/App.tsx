@@ -9,7 +9,7 @@ const App: React.FC = () => {
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/repositories" element={<RepositoriesPage />} />
-        <Route path="/repositories/:repoName/:repoOwner" element={<RepositoryDetailsPage />} />
+        <Route path="/repositories/:repoName/:owner" element={<RepositoryDetailsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
