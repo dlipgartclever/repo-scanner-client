@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { FC } from 'react';
 import { render, RenderOptions } from '@testing-library/react';
 import { ThemeProvider } from '@mui/material/styles';
 import { BrowserRouter } from 'react-router-dom';
@@ -18,7 +18,7 @@ interface CustomRenderOptions extends Omit<RenderOptions, 'wrapper'> {
 
 const cache = new InMemoryCache({});
 
-const createWrapper = (mocks: MockedResponse[] = []) => {
+const createWrapper = (mocks: MockedResponse[] = []): FC<WrapperProps> => {
   const Wrapper: React.FC<WrapperProps> = ({ children }) => (
     <MockedProvider mocks={mocks} cache={cache}>
       <ThemeProvider theme={darkTheme}>
@@ -34,6 +34,3 @@ const createWrapper = (mocks: MockedResponse[] = []) => {
 export const renderWithProviders = (ui: React.ReactElement, { mocks = [], ...renderOptions }: CustomRenderOptions = {}) => {
   return render(ui, { wrapper: createWrapper(mocks), ...renderOptions });
 };
-
-export { renderWithProviders as render };
-export * from '@testing-library/react';
